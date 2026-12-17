@@ -1,5 +1,7 @@
 import AppKit
 
+BridgeEntrypoint.runIfRequested()
+
 if CommandLine.arguments.contains("--version") {
     print("Glide 0.1.0")
     exit(0)
