@@ -73,6 +73,8 @@ echo "==> Assembling $APP_DIR"
 rm -rf "$APP_DIR"
 mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
 cp "$BINARY" "$APP_DIR/Contents/MacOS/$APP_NAME"
+mkdir -p "$APP_DIR/Contents/Library/LaunchAgents"
+cp "$SCRIPT_DIR/app.glide.mac.oxdot-bridge.plist" "$APP_DIR/Contents/Library/LaunchAgents/"
 cp "$ICON_CACHE" "$APP_DIR/Contents/Resources/AppIcon.icns"
 printf 'APPL????' > "$APP_DIR/Contents/PkgInfo"
 
