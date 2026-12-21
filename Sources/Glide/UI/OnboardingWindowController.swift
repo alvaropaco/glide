@@ -25,7 +25,7 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
             defer: true)
         super.init()
 
-        window.title = "Welcome to Glide"
+        window.title = "Welcome to SkynNeedle"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isReleasedWhenClosed = false
@@ -144,7 +144,7 @@ private struct OnboardingView: View {
                 }
                 Divider().padding(.leading, 40)
                 permissionStep(number: 2, kinds: [.screenRecording], title: "Screen Recording") {
-                    Text("Lets Glide see your screen. macOS may ask you to reopen Glide after granting it.")
+                    Text("Lets SkynNeedle see your screen. macOS may ask you to reopen SkynNeedle after granting it.")
                 }
                 Divider().padding(.leading, 40)
                 permissionStep(number: 3, kinds: [.accessibility], title: "Accessibility") {
@@ -153,7 +153,7 @@ private struct OnboardingView: View {
                 Divider().padding(.leading, 40)
                 permissionStep(number: 4, kinds: [.microphone, .speechRecognition],
                                title: "Microphone & Speech Recognition", optional: true) {
-                    Text("Talk to Glide instead of typing. Speech is recognized on your Mac.")
+                    Text("Talk to SkynNeedle instead of typing. Speech is recognized on your Mac.")
                 }
             }
             .padding(.horizontal, 4)
@@ -187,7 +187,7 @@ private struct OnboardingView: View {
                 .font(.system(size: 30, weight: .regular))
                 .foregroundStyle(Color.uiAccent)
                 .accessibilityHidden(true)
-            Text("Welcome to Glide")
+            Text("Welcome to SkynNeedle")
                 .font(.system(size: 24, weight: .semibold))
             Text("Let an AI model use your Mac with you. Type or talk; it clicks, types and points things out while you watch.")
                 .font(.system(size: 13.5))
@@ -205,7 +205,7 @@ private struct OnboardingView: View {
             } else if claude.isReady, let status = claude.status {
                 Text(status.version.map { "Claude Code \($0) is ready." } ?? "Claude Code is ready.")
             } else {
-                Text("Glide uses the Claude Code you already use in Terminal, with your subscription. If claude works in Terminal, you're set. If not, run it once and sign in:")
+                Text("SkynNeedle uses the Claude Code you already use in Terminal, with your subscription. If claude works in Terminal, you're set. If not, run it once and sign in:")
             }
             HStack(spacing: 10) {
                 if !claude.isReady {
@@ -248,7 +248,7 @@ private struct OnboardingView: View {
 
     private var footer: some View {
         HStack(alignment: .center, spacing: 12) {
-            Text("Press \(hotKeyName) anywhere to open Glide")
+            Text("Press \(hotKeyName) anywhere to open SkynNeedle")
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
             Spacer()

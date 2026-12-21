@@ -16,7 +16,7 @@ final class StatusItemController {
          onSetup: @escaping () -> Void,
          onQuit: @escaping () -> Void) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        openItem = StatusMenuItem(title: "Open Glide", handler: onShowPanel)
+        openItem = StatusMenuItem(title: "Open SkynNeedle", handler: onShowPanel)
         stopItem = StatusMenuItem(title: "Stop Task", handler: onStopTask)
         stopItem.isEnabled = false
         let menu = NSMenu()
@@ -28,7 +28,7 @@ final class StatusItemController {
         menu.addItem(StatusMenuItem(title: "Settings…", keyEquivalent: ",", handler: onSettings))
         menu.addItem(StatusMenuItem(title: "Setup & Permissions…", handler: onSetup))
         menu.addItem(.separator())
-        menu.addItem(StatusMenuItem(title: "Quit Glide", keyEquivalent: "q", handler: onQuit))
+        menu.addItem(StatusMenuItem(title: "Quit SkynNeedle", keyEquivalent: "q", handler: onQuit))
         statusItem.menu = menu
 
         updateHotKeyName(hotKeyName)
@@ -46,16 +46,16 @@ final class StatusItemController {
     private func applySymbol() {
         guard let button = statusItem.button else { return }
         let name = isBusy ? "cursorarrow.motionlines" : "cursorarrow.rays"
-        let image = NSImage(systemSymbolName: name, accessibilityDescription: isBusy ? "Glide is working" : "Glide")
-            ?? NSImage(systemSymbolName: "cursorarrow.rays", accessibilityDescription: "Glide")
+        let image = NSImage(systemSymbolName: name, accessibilityDescription: isBusy ? "SkynNeedle is working" : "SkynNeedle")
+            ?? NSImage(systemSymbolName: "cursorarrow.rays", accessibilityDescription: "SkynNeedle")
         image?.isTemplate = true
         button.image = image
-        button.toolTip = isBusy ? "Glide is working" : "Glide"
+        button.toolTip = isBusy ? "SkynNeedle is working" : "SkynNeedle"
     }
 
     /// Shows the current global shortcut next to "Open Glide".
     func updateHotKeyName(_ name: String) {
-        let title = "Open Glide"
+        let title = "Open SkynNeedle"
         guard !name.isEmpty else {
             openItem.attributedTitle = nil
             openItem.title = title

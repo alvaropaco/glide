@@ -208,7 +208,7 @@ struct UIProviderSetup: View {
                         .font(.system(size: 11.5))
                         .foregroundStyle(.red)
                 } else if keys.keychainReadFailed(for: preset.id) {
-                    Text("Glide couldn't read the key from your Keychain. Allow access when macOS asks, or save the key again.")
+                    Text("SkynNeedle couldn't read the key from your Keychain. Allow access when macOS asks, or save the key again.")
                         .font(.system(size: 11.5))
                         .foregroundStyle(.red)
                         .fixedSize(horizontal: false, vertical: true)
@@ -346,7 +346,7 @@ struct UIProviderSetup: View {
         }
         .help(preset.isTextOnly(model: currentModel)
               ? "Automatic: \(currentModel) can't read images, so it gets the element list only."
-              : "Automatic: screenshots are sent when needed; if the model rejects images, Glide falls back to the element list.")
+              : "Automatic: screenshots are sent when needed; if the model rejects images, SkynNeedle falls back to the element list.")
     }
 
     // MARK: Test
@@ -378,7 +378,7 @@ struct UIProviderSetup: View {
     /// Why the test can't run yet (nothing to test with).
     private var testBlocker: String? {
         settings.providerSetupProblem(preset, model: currentModel, hasKey: hasKey)?
-            .replacingOccurrences(of: " in Glide Settings", with: "")
+            .replacingOccurrences(of: " in SkynNeedle Settings", with: "")
     }
 
     private func runTest() {
@@ -394,10 +394,10 @@ extension AppSettings {
     func privacyNote(for preset: ModelPreset) -> String {
         let url = baseURL(for: preset)
         if preset.backend == .openCode {
-            return "With OpenCode, what Glide sees on screen goes through OpenCode to the model's provider (for free models, OpenCode's partners); password fields never are."
+            return "With OpenCode, what SkynNeedle sees on screen goes through OpenCode to the model's provider (for free models, OpenCode's partners); password fields never are."
         }
         if preset.isLocal, Self.isLoopback(url) {
-            return "Runs on this Mac: what Glide sees on screen stays on your computer."
+            return "Runs on this Mac: what SkynNeedle sees on screen stays on your computer."
         }
         let keyNote = preset.isLocal ? "" : "Keys are stored in your Keychain. "
         let destination: String
@@ -411,7 +411,7 @@ extension AppSettings {
         }
         let plainHTTP = url.scheme?.lowercased() == "http" && !Self.isLoopback(url) && !needsBaseURL(preset)
         let transport = plainHTTP ? " over an unencrypted (http) connection" : ""
-        return keyNote + "With this provider, what Glide sees on screen is sent to \(destination)\(transport); password fields never are."
+        return keyNote + "With this provider, what SkynNeedle sees on screen is sent to \(destination)\(transport); password fields never are."
     }
 
     /// `host` or `host:port` of a base URL.

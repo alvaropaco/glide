@@ -273,15 +273,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func refreshClaudeStatus() async {
         if let preset = settings.apiPreset {
             if let problem = settings.apiSetupProblem(keys: apiKeys) {
-                setSetupHint(problem.replacingOccurrences(of: "in Glide Settings.",
-                                                                with: "in Glide Settings (menu bar icon → Settings)."))
+                setSetupHint(problem.replacingOccurrences(of: "in SkynNeedle Settings.",
+                                                                with: "in SkynNeedle Settings (menu bar icon → Settings)."))
                 return
             }
             setSetupHint(nil)
             if preset.backend == .openCode {
                 let model = settings.model
                 if await OpenCodeCLI.resolve() == nil, settings.model == model {
-                    setSetupHint("OpenCode isn't installed. Get it from opencode.ai, or pick another provider in Glide Settings.")
+                    setSetupHint("OpenCode isn't installed. Get it from opencode.ai, or pick another provider in SkynNeedle Settings.")
                 } else if settings.model == model {
                     session.warmUp() // Start OpenCode now: its first launch takes a moment.
                 }
@@ -702,7 +702,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             // The state from a failed OpenCode task: the instruction, then an error that must be readable.
             panel.agentTaskStarted("open Safari and search for the weather")
             panel.setModel("opencode/deepseek-v4.1-flash-free")
-            panel.agentError("OpenCode's free usage limit is reached for now. Try again later, pick another provider in Glide Settings, or subscribe to OpenCode Go.")
+            panel.agentError("OpenCode's free usage limit is reached for now. Try again later, pick another provider in SkynNeedle Settings, or subscribe to OpenCode Go.")
             panel.agentPhaseChanged(.error("limit"))
             await pause(settle)
             shot("error")

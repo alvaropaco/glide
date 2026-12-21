@@ -450,7 +450,7 @@ public struct ModelPreset: Sendable, Equatable, Identifiable {
         baseURL: URL(string: "https://api.example.com/anthropic")!,
         defaultModel: "", models: [],
         needsAPIKey: true, keyHelpURL: nil, apiKeyHeader: .both, allowsCustomBaseURL: true,
-        setupNote: "Enter the base URL (Glide adds /v1/messages), the model name and the key.")
+        setupNote: "Enter the base URL (SkynNeedle adds /v1/messages), the model name and the key.")
 
     /// Any other OpenAI Chat Completions-compatible endpoint (vLLM, llama.cpp, Together, Mistral, …).
     public static let customOpenAI = ModelPreset(
@@ -458,9 +458,9 @@ public struct ModelPreset: Sendable, Equatable, Identifiable {
         baseURL: URL(string: "https://api.example.com/v1")!,
         defaultModel: "", models: [],
         needsAPIKey: false, keyHelpURL: nil, allowsCustomBaseURL: true,
-        setupNote: "Enter the base URL (Glide adds /chat/completions), the model name and, if the server needs one, the key.")
+        setupNote: "Enter the base URL (SkynNeedle adds /chat/completions), the model name and, if the server needs one, the key.")
 
-    /// OpenCode's free models through the OpenCode app (opencode.ai), which Glide runs in the background.
+    /// OpenCode's free models through the OpenCode app (opencode.ai), which SkynNeedle runs in the background.
     /// The model is an OpenCode model id: "deepseek-v4.1-flash-free" (OpenCode's own provider) or
     /// "<provider>/<model>" for any provider signed in to OpenCode ("github-copilot/gpt-5.4-mini").
     public static let opencode = ModelPreset(
@@ -470,7 +470,7 @@ public struct ModelPreset: Sendable, Equatable, Identifiable {
         models: ["deepseek-v4.1-flash-free", "mimo-v2.6-flash-free", "nemotron-3.5-super-vl-free", "hy4-flash-free"],
         needsAPIKey: false, keyHelpURL: URL(string: "https://opencode.ai/download"),
         textOnlyModels: ["deepseek-v4.1-flash-free", "hy4-flash-free"],
-        setupNote: "Install OpenCode from opencode.ai; its free models need no account or key. Glide runs it in the background. Any model OpenCode can use works too, like github-copilot/<model>.")
+        setupNote: "Install OpenCode from opencode.ai; its free models need no account or key. SkynNeedle runs it in the background. Any model OpenCode can use works too, like github-copilot/<model>.")
 
     public static let all: [ModelPreset] = [
         .opencode, .minimax, .deepseek, .kimi, .openrouter, .openai, .gemini, .groq, .anthropic, .ollama, .lmstudio, .custom, .customOpenAI,
@@ -644,17 +644,17 @@ public enum HTTPModelSessionError: Error, LocalizedError, Equatable, Sendable {
     public var errorDescription: String? {
         switch self {
         case .notConfigured:
-            return "Choose a model provider and add its API key in Glide Settings."
+            return "Choose a model provider and add its API key in SkynNeedle Settings."
         case let .missingAPIKey(provider):
-            return "Add your \(provider) API key in Glide Settings."
+            return "Add your \(provider) API key in SkynNeedle Settings."
         case let .missingModel(provider):
-            return "Choose a \(provider) model in Glide Settings."
+            return "Choose a \(provider) model in SkynNeedle Settings."
         case let .invalidBaseURL(provider):
-            return "The \(provider) base URL isn't valid. Check it in Glide Settings."
+            return "The \(provider) base URL isn't valid. Check it in SkynNeedle Settings."
         case let .insecureBaseURL(provider):
-            return "The \(provider) base URL uses http://, which would send your API key unencrypted. Use https:// (or remove the key for a server that doesn't need one) in Glide Settings."
+            return "The \(provider) base URL uses http://, which would send your API key unencrypted. Use https:// (or remove the key for a server that doesn't need one) in SkynNeedle Settings."
         case .unsupportedBackend:
-            return "This provider can't be used over HTTP. Choose an API provider (MiniMax, DeepSeek, Kimi, OpenRouter, OpenAI, Gemini, Groq, Anthropic, Ollama, LM Studio or another compatible API) in Glide Settings."
+            return "This provider can't be used over HTTP. Choose an API provider (MiniMax, DeepSeek, Kimi, OpenRouter, OpenAI, Gemini, Groq, Anthropic, Ollama, LM Studio or another compatible API) in SkynNeedle Settings."
         }
     }
 }

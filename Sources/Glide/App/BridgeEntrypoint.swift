@@ -28,7 +28,7 @@ enum BridgeEntrypoint {
             }
             exit(0)
         } catch {
-            FileHandle.standardError.write(Data("Glide bridge: \(error)\n".utf8))
+            FileHandle.standardError.write(Data("SkynNeedle bridge: \(error)\n".utf8))
             exit(1)
         }
     }

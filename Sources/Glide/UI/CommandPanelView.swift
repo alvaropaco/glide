@@ -182,7 +182,7 @@ private struct CommandBarRestingRow: View {
     var body: some View {
         CommandBarRow(model: model, height: CommandPanelView.restingSize.height,
                       glyph: model.setupHint != nil ? .ring : .ember, allowsMinimize: true, trailingPadding: 6) {
-            Text("Ask Glide")
+            Text("Ask SkynNeedle")
                 .font(.system(size: 13))
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
@@ -190,7 +190,7 @@ private struct CommandBarRestingRow: View {
         } trailing: {
             CommandBarMicButton(isListening: false, diameter: 24, meter: nil) { model.onToggleVoice() }
         }
-        .help(model.hotKeyName.isEmpty ? "Ask Glide" : "Ask Glide (\(model.hotKeyName))")
+        .help(model.hotKeyName.isEmpty ? "Ask SkynNeedle" : "Ask SkynNeedle (\(model.hotKeyName))")
     }
 }
 
@@ -796,7 +796,7 @@ private struct CommandBarSheet: View {
                             if model.panelIsKey {
                                 // Typed words answer the card as a steer (it declines, then sends them).
                                 CommandBarFieldRow(model: model, meter: meter, glyph: .none,
-                                                   placeholder: "Or tell Glide what to do instead…",
+                                                   placeholder: "Or tell SkynNeedle what to do instead…",
                                                    isFirst: false, showsModelMenu: false)
                             }
                         }

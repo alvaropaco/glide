@@ -5,10 +5,10 @@
     <key>Label</key>
     <string>app.glide.mac.oxdot-bridge</string>
     <key>BundleProgram</key>
-    <string>Contents/MacOS/Glide</string>
+    <string>Contents/MacOS/SkynNeedle</string>
     <key>ProgramArguments</key>
     <array>
-        <string>Glide</string>
+        <string>SkynNeedle</string>
         <string>--serve-oxdot-bridge</string>
     </array>
     <key>MachServices</key>

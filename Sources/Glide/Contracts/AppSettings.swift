@@ -341,14 +341,14 @@ final class AppSettings: ObservableObject {
     /// Checks only local state (base URL, key, model); never the network.
     func providerSetupProblem(_ preset: ModelPreset, model: String, hasKey: Bool) -> String? {
         if needsBaseURL(preset) {
-            return "Enter the base URL for \(preset.title) in Glide Settings."
+            return "Enter the base URL for \(preset.title) in SkynNeedle Settings."
         }
         let name = preset.makeConfig(model: model, systemPrompt: "", baseURL: baseURL(for: preset)).providerName
         if requiresAPIKey(preset) && !hasKey {
-            return "Add your \(name) API key in Glide Settings."
+            return "Add your \(name) API key in SkynNeedle Settings."
         }
         if model.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return "Choose a model for \(name) in Glide Settings."
+            return "Choose a model for \(name) in SkynNeedle Settings."
         }
         return nil
     }

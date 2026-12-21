@@ -389,11 +389,11 @@ final class HTTPModelOpenAIConfigTests: XCTestCase {
             HTTPModelErrors.message(for: HTTPModelErrors.failure(status: status, body: body), config: config)
         }
         let auth = message(401, #"{"error":{"message":"Incorrect API key provided: sk-test-KEY-0123456789abcdef.","type":"invalid_request_error","param":null,"code":"invalid_api_key"}}"#, openai)
-        XCTAssertEqual(auth, "OpenAI rejected the API key (invalid api key). Check it in Glide Settings.")
+        XCTAssertEqual(auth, "OpenAI rejected the API key (invalid api key). Check it in SkynNeedle Settings.")
         XCTAssertTrue(TurnResult(isError: true, subtype: "error", text: auth).looksLikeAuthError)
 
         let badGeminiKey = message(400, #"[{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.","status":"INVALID_ARGUMENT"}}]"#, gemini)
-        XCTAssertEqual(badGeminiKey, "Google Gemini rejected the API key (invalid api key). Check it in Glide Settings.")
+        XCTAssertEqual(badGeminiKey, "Google Gemini rejected the API key (invalid api key). Check it in SkynNeedle Settings.")
         XCTAssertTrue(badGeminiKey.contains("API key"))
 
         let cases: [(Int, String, HTTPModelConfig, String)] = [
@@ -422,7 +422,7 @@ final class HTTPModelOpenAIConfigTests: XCTestCase {
         XCTAssertTrue(inStream.contains("OpenRouter had a server error (HTTP 502)"), inStream)
         let lmstudio = ModelPreset.lmstudio.makeConfig(model: "m", systemPrompt: "S")
         XCTAssertEqual(HTTPModelErrors.transportMessage(code: URLError.cannotConnectToHost.rawValue, config: lmstudio),
-                       "Couldn't connect to LM Studio at localhost:1234. Start its local server (in LM Studio: Developer tab, Start Server) and check the base URL in Glide Settings.")
+                       "Couldn't connect to LM Studio at localhost:1234. Start its local server (in LM Studio: Developer tab, Start Server) and check the base URL in SkynNeedle Settings.")
     }
 
     func testRejectedFeatureDetection() {
@@ -644,7 +644,7 @@ final class HTTPModelOpenAISessionTests: XCTestCase {
     func testHTTPErrors() async throws {
         let unauthorized = try await failingTurn(.json(status: 401,
             #"{"error":{"message":"Incorrect API key provided: sk-test-KEY-0123456789abcdef","type":"invalid_request_error","code":"invalid_api_key"}}"#))
-        XCTAssertEqual(unauthorized, "OpenAI rejected the API key (invalid api key). Check it in Glide Settings.")
+        XCTAssertEqual(unauthorized, "OpenAI rejected the API key (invalid api key). Check it in SkynNeedle Settings.")
         XCTAssertTrue(unauthorized.contains("API key") && unauthorized.contains("OpenAI"))
 
         let missing = try await failingTurn(.json(status: 404,
@@ -670,7 +670,7 @@ final class HTTPModelOpenAISessionTests: XCTestCase {
         config = ModelPreset.gemini.makeConfig(apiKey: Self.key, systemPrompt: "S")
         let notice = try await failingTurn(.json(status: 400,
             #"[{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.","status":"INVALID_ARGUMENT"}}]"#))
-        XCTAssertEqual(notice, "Google Gemini rejected the API key (invalid api key). Check it in Glide Settings.")
+        XCTAssertEqual(notice, "Google Gemini rejected the API key (invalid api key). Check it in SkynNeedle Settings.")
         XCTAssertEqual(server.chatRequests.count, 1, "a key error is not retried")
         XCTAssertEqual(server.chatRequests[0].url.absoluteString,
                        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")
@@ -880,7 +880,7 @@ final class HTTPModelOpenAISessionTests: XCTestCase {
         server.enqueueChat(.json(status: 401, #"{"error":{"message":"Incorrect API key provided","type":"invalid_request_error","code":"invalid_api_key"}}"#))
         let denied = await HTTPModelSession.testConnection(openai, urlSession: urlSession)
         XCTAssertFalse(denied.ok)
-        XCTAssertEqual(denied.message, "OpenAI rejected the API key (invalid api key). Check it in Glide Settings.")
+        XCTAssertEqual(denied.message, "OpenAI rejected the API key (invalid api key). Check it in SkynNeedle Settings.")
 
         let kimi = ModelPreset.kimi.makeConfig(apiKey: Self.key, systemPrompt: "S")
         server.enqueueChat(.sse(SSE.reply(["ready"])))
@@ -908,7 +908,7 @@ final class HTTPModelOpenAISessionTests: XCTestCase {
         XCTAssertTrue(retried.ok, retried.message)
 
         let missing = await HTTPModelSession.testConnection(ModelPreset.groq.makeConfig(systemPrompt: "S"), urlSession: urlSession)
-        XCTAssertEqual(missing.message, "Add your Groq API key in Glide Settings.")
+        XCTAssertEqual(missing.message, "Add your Groq API key in SkynNeedle Settings.")
         XCTAssertEqual(server.chatRequests.count, 7, "no request without a key")
     }
 
@@ -978,7 +978,7 @@ final class HTTPModelOpenAISessionTests: XCTestCase {
         let openai = try XCTUnwrap(config)
         server.setGET("/v1/models", .json(status: 401, #"{"error":{"message":"Incorrect API key provided","type":"invalid_request_error","code":"invalid_api_key"}}"#))
         let denied = await listingError(openai)
-        XCTAssertEqual(denied, "OpenAI rejected the API key (invalid api key). Check it in Glide Settings.")
+        XCTAssertEqual(denied, "OpenAI rejected the API key (invalid api key). Check it in SkynNeedle Settings.")
 
         server.setGET("/v1/models", .json(status: 404, #"{"error":"not found"}"#))
         let notFound = await listingError(ModelPreset.minimax.makeConfig(apiKey: Self.key, systemPrompt: "S"))
@@ -986,16 +986,16 @@ final class HTTPModelOpenAISessionTests: XCTestCase {
 
         server.setGET("/models", .json(status: 401, #"{"error":{"message":"Authentication Fails"}}"#))
         let noKey = await listingError(ModelPreset.deepseek.makeConfig(systemPrompt: "S"), modelsURL: ModelPreset.deepseek.modelsURL)
-        XCTAssertEqual(noKey, "Add your DeepSeek API key in Glide Settings.")
+        XCTAssertEqual(noKey, "Add your DeepSeek API key in SkynNeedle Settings.")
 
         let requestsBefore = server.requests.count
         let missingKey = await listingError(ModelPreset.groq.makeConfig(systemPrompt: "S"))
-        XCTAssertEqual(missingKey, "Add your Groq API key in Glide Settings.")
+        XCTAssertEqual(missingKey, "Add your Groq API key in SkynNeedle Settings.")
         XCTAssertEqual(server.requests.count, requestsBefore, "no request without a key")
 
         server.setGET("/v1/models", .json(status: 200, "<html>hello</html>"))
         let unreadable = await listingError(openai)
-        XCTAssertEqual(unreadable, "OpenAI sent a model list Glide couldn't read. Type the model name instead.")
+        XCTAssertEqual(unreadable, "OpenAI sent a model list SkynNeedle couldn't read. Type the model name instead.")
 
         server.answerEverything(with: .failure(.cannotConnectToHost))
         let down = await listingError(ModelPreset.lmstudio.makeConfig(systemPrompt: "S"))
@@ -1046,6 +1046,6 @@ final class HTTPModelOpenAISessionTests: XCTestCase {
                                          executor: executor, ui: ui, settings: { AgentSettings(settleDelayMs: 0, instantCommands: false) })
         controller.submit("open safari", source: .typed)
         await waitUntil("error") { if case .error = controller.phase { return true } else { return false } }
-        XCTAssertEqual(ui.errors, ["OpenAI rejected the API key (invalid api key). Check it in Glide Settings."])
+        XCTAssertEqual(ui.errors, ["OpenAI rejected the API key (invalid api key). Check it in SkynNeedle Settings."])
     }
 }
