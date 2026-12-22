@@ -24,7 +24,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
             defer: true)
         super.init()
 
-        window.title = "Glide Settings"
+        window.title = "SkynNeedle Settings"
         window.isReleasedWhenClosed = false
         window.minSize = NSSize(width: 460, height: 420)
         if autosavesFrame { window.setFrameAutosaveName("GlideSettingsWindow") }
@@ -132,7 +132,7 @@ private struct SettingsView: View {
             behaviorSection
             voiceSection
             Section("Shortcut") {
-                Picker("Open Glide", selection: $settings.hotKey) {
+                Picker("Open SkynNeedle", selection: $settings.hotKey) {
                     ForEach(HotKeyPreset.allCases) { Text($0.displayName).tag($0) }
                 }
             }
@@ -168,7 +168,7 @@ private struct SettingsView: View {
             Text("AI provider")
         } footer: {
             Text(settings.apiPreset.map { settings.privacyNote(for: $0) }
-                 ?? "Uses the Claude Code CLI with your Claude subscription. What Glide sees on screen is sent to Anthropic; password fields never are.")
+                 ?? "Uses the Claude Code CLI with your Claude subscription. What SkynNeedle sees on screen is sent to Anthropic; password fields never are.")
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -285,7 +285,7 @@ private struct SettingsView: View {
                 .font(.system(size: 12, design: .monospaced))
                 .onSubmit { claude.recheck() }
             VStack(alignment: .leading, spacing: 6) {
-                Text("Glide uses the Claude Code you already use in Terminal, with your subscription. If it isn't signed in, run claude in Terminal once and sign in.")
+                Text("SkynNeedle uses the Claude Code you already use in Terminal, with your subscription. If it isn't signed in, run claude in Terminal once and sign in.")
                     .font(.system(size: 11.5))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

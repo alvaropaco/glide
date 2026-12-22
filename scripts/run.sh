@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Builds Glide, quits any running copy, and opens the new build.
+# Builds SkynNeedle, quits any running copy, and opens the new build.
 #
-#   scripts/run.sh             build and open build/Glide.app
+#   scripts/run.sh             build and open build/SkynNeedle.app
 #   scripts/run.sh --install   install to ~/Applications and open that copy
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-APP_NAME="Glide"
+APP_NAME="SkynNeedle"
 
 "$SCRIPT_DIR/build_app.sh" "$@"
 

@@ -335,7 +335,7 @@ public final class OpenCodeSession: ClaudeSessioning {
             do {
                 config = try validConfig()
             } catch {
-                deliverLater(failureEvents(message: (error as? LocalizedError)?.errorDescription ?? "Check the model in Glide Settings.", durationMs: 0))
+                deliverLater(failureEvents(message: (error as? LocalizedError)?.errorDescription ?? "Check the model in SkynNeedle Settings.", durationMs: 0))
                 continue
             }
             if server.agentPrompt != currentAgentPrompt() {
@@ -382,7 +382,7 @@ public final class OpenCodeSession: ClaudeSessioning {
             turn.text = Self.toolCallPlaceholder(tool)
         }
         guard !turn.text.isEmpty else {
-            fail(turn, message: "OpenCode returned an empty reply from \(turn.config.model). Try again, or pick another model in Glide Settings.")
+            fail(turn, message: "OpenCode returned an empty reply from \(turn.config.model). Try again, or pick another model in SkynNeedle Settings.")
             return
         }
         active = nil
@@ -428,7 +428,7 @@ public final class OpenCodeSession: ClaudeSessioning {
         let trimmed = message.trimmingCharacters(in: .whitespacesAndNewlines)
         let lowered = trimmed.lowercased()
         if lowered.contains("free usage") || lowered.contains("free limit") || lowered.contains("free tier") {
-            return "OpenCode's free usage limit is reached for now. Try again later, pick another provider in Glide Settings, or subscribe to OpenCode Go."
+            return "OpenCode's free usage limit is reached for now. Try again later, pick another provider in SkynNeedle Settings, or subscribe to OpenCode Go."
         }
         if lowered.contains("opencode") { return trimmed }
         return "OpenCode: \(trimmed.isEmpty ? "the request failed." : trimmed)"

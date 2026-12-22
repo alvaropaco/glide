@@ -611,7 +611,7 @@ private final class OverlayScreenLayers {
         pointer.shadowOffset = CGSize(width: 0, height: 1)
         badge.addSublayer(pointer)
 
-        let text = "Glide" // the agent, whichever model drives it
+        let text = "SkynNeedle" // the agent, whichever model drives it
         let size = OverlayDrawing.pillSize(for: text)
         let pill = CALayer()
         pill.frame = CGRect(x: 13, y: 18, width: size.width, height: size.height)

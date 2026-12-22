@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Builds Glide in release mode and assembles a signed app bundle at build/Glide.app.
+# Builds Glide in release mode and assembles a signed app bundle at build/SkynNeedle.app.
 #
-#   scripts/build_app.sh             build and sign build/Glide.app
+#   scripts/build_app.sh             build and sign build/SkynNeedle.app
 #   scripts/build_app.sh --install   also copy the app to ~/Applications
 #
 # Signing: set CODESIGN_IDENTITY to choose an identity. Otherwise the first valid
@@ -12,7 +12,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-APP_NAME="Glide"
+APP_NAME="SkynNeedle"
+SWIFT_PRODUCT="Glide"
 BUNDLE_ID="app.glide.mac"
 VERSION="0.1.0"
 BUILD_NUMBER="1"
@@ -48,9 +49,9 @@ cd "$ROOT"
 # --- Compile ---------------------------------------------------------------------------
 
 echo "==> Building $APP_NAME (release)"
-swift build -c release --product "$APP_NAME"
+swift build -c release --product "$SWIFT_PRODUCT"
 BIN_DIR="$(swift build -c release --show-bin-path)"
-BINARY="$BIN_DIR/$APP_NAME"
+BINARY="$BIN_DIR/$SWIFT_PRODUCT"
 if [[ ! -x "$BINARY" ]]; then
     echo "error: built binary not found at $BINARY" >&2
     exit 1
@@ -112,9 +113,9 @@ cat > "$APP_DIR/Contents/Info.plist" <<PLIST
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>Glide listens to your voice instructions when you turn on the microphone.</string>
+    <string>SkynNeedle listens to your voice instructions when you turn on the microphone.</string>
     <key>NSSpeechRecognitionUsageDescription</key>
-    <string>Glide turns your speech into text on your Mac.</string>
+    <string>SkynNeedle turns your speech into text on your Mac.</string>
 </dict>
 </plist>
 PLIST
@@ -165,4 +166,4 @@ echo
 echo "Built $final_app"
 echo "Run it with:"
 echo "  open \"$final_app\""
-echo "Glide has no Dock icon. Press Control-Option-Space (the default shortcut) to show the command bar."
+echo "SkynNeedle has no Dock icon. Press Control-Option-Space (the default shortcut) to show the command bar."

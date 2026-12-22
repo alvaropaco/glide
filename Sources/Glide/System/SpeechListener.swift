@@ -18,11 +18,11 @@ enum SpeechListenerError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .speechRecognitionDenied:
-            return "Glide isn't allowed to use Speech Recognition. Turn it on in System Settings > Privacy & Security > Speech Recognition."
+            return "SkynNeedle isn't allowed to use Speech Recognition. Turn it on in System Settings > Privacy & Security > Speech Recognition."
         case .speechRecognitionRestricted:
             return "Speech recognition is restricted on this Mac (for example by Screen Time or a configuration profile)."
         case .microphoneDenied:
-            return "Glide isn't allowed to use the microphone. Turn it on in System Settings > Privacy & Security > Microphone."
+            return "SkynNeedle isn't allowed to use the microphone. Turn it on in System Settings > Privacy & Security > Microphone."
         case .microphoneRestricted:
             return "Microphone access is restricted on this Mac (for example by Screen Time or a configuration profile)."
         case .recognizerUnavailable(let language):

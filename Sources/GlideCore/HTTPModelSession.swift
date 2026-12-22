@@ -210,7 +210,7 @@ public final class HTTPModelSession: ClaudeSessioning {
     public nonisolated static func testConnection(_ config: HTTPModelConfig, urlSession: URLSession? = nil) async -> ModelConnectionTest {
         if let problem = config.validationError() {
             return ModelConnectionTest(ok: false, firstTokenMs: nil, totalMs: nil,
-                                       message: problem.errorDescription ?? "Check Glide Settings.")
+                                       message: problem.errorDescription ?? "Check SkynNeedle Settings.")
         }
         var probe = config
         probe.systemPrompt = "You are a connection test. Reply with exactly one word."
@@ -274,7 +274,7 @@ public final class HTTPModelSession: ClaudeSessioning {
     public nonisolated static func listModels(_ config: HTTPModelConfig, modelsURL: URL? = nil,
                                               urlSession: URLSession? = nil) async throws -> [String] {
         if let problem = config.endpointValidationError(), modelsURL == nil || problem != .missingAPIKey(provider: config.providerName) {
-            throw ModelListingError(message: problem.errorDescription ?? "Check Glide Settings.")
+            throw ModelListingError(message: problem.errorDescription ?? "Check SkynNeedle Settings.")
         }
         let request = HTTPModelWire.modelsRequest(for: config, modelsURL: modelsURL)
         let session = urlSession ?? makeURLSession()
@@ -298,7 +298,7 @@ public final class HTTPModelSession: ClaudeSessioning {
                                                                             url: request.url, config: config))
         }
         guard let names = HTTPModelWire.modelNames(inListBody: data) else {
-            throw ModelListingError(message: "\(config.providerName) sent a model list Glide couldn't read. Type the model name instead.")
+            throw ModelListingError(message: "\(config.providerName) sent a model list SkynNeedle couldn't read. Type the model name instead.")
         }
         return Array(Set(names)).sorted { $0.localizedStandardCompare($1) == .orderedAscending }
     }
@@ -354,7 +354,7 @@ public final class HTTPModelSession: ClaudeSessioning {
                 config = try validConfig()
             } catch {
                 // The provider changed under us (key removed…): this turn fails, the next one may still run.
-                let message = (error as? LocalizedError)?.errorDescription ?? "Check the model settings in Glide Settings."
+                let message = (error as? LocalizedError)?.errorDescription ?? "Check the model settings in SkynNeedle Settings."
                 history = HTTPModelHistory.appendingUser(next.blocks, to: history, compactOlderScreens: false)
                 deliverLater(failureEvents(message: message, durationMs: 0, usage: HTTPUsage()))
                 continue
