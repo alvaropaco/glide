@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Builds Glide in release mode and assembles a signed app bundle at build/SkynNeedle.app.
+# Builds Glide in release mode and assembles a signed app bundle at build/Ray.app.
 #
-#   scripts/build_app.sh             build and sign build/SkynNeedle.app
+#   scripts/build_app.sh             build and sign build/Ray.app
 #   scripts/build_app.sh --install   also copy the app to ~/Applications
 #
 # Signing: set CODESIGN_IDENTITY to choose an identity. Otherwise the first valid
@@ -12,7 +12,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-APP_NAME="SkynNeedle"
+APP_NAME="Ray"
 SWIFT_PRODUCT="Glide"
 BUNDLE_ID="app.glide.mac"
 VERSION="0.1.0"
@@ -20,7 +20,7 @@ BUILD_NUMBER="1"
 
 BUILD_DIR="$ROOT/build"
 APP_DIR="$BUILD_DIR/$APP_NAME.app"
-ICON_CACHE="$BUILD_DIR/cache/AppIcon.icns"
+ICON_CACHE="$BUILD_DIR/cache/Ray.icns"
 INSTALL_DIR="$HOME/Applications"
 
 usage() {
@@ -113,9 +113,9 @@ cat > "$APP_DIR/Contents/Info.plist" <<PLIST
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>SkynNeedle listens to your voice instructions when you turn on the microphone.</string>
+    <string>Ray listens to your voice instructions when you turn on the microphone.</string>
     <key>NSSpeechRecognitionUsageDescription</key>
-    <string>SkynNeedle turns your speech into text on your Mac.</string>
+    <string>Ray turns your speech into text on your Mac.</string>
 </dict>
 </plist>
 PLIST
@@ -166,4 +166,4 @@ echo
 echo "Built $final_app"
 echo "Run it with:"
 echo "  open \"$final_app\""
-echo "SkynNeedle has no Dock icon. Press Control-Option-Space (the default shortcut) to show the command bar."
+echo "Ray has no Dock icon. Press Control-Option-Space (the default shortcut) to show the command bar."
