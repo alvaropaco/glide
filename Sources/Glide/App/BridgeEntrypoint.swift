@@ -18,8 +18,14 @@ enum BridgeEntrypoint {
                 try service.unregister()
             case "--register-oxdot-bridge":
                 _ = try signingTeam()
-                if service.status == .notRegistered {
-                    try service.register()
+                if service.status != .enabled {
+                    // Background Task Management can report approval as pending
+                    // before a registration record exists for this bundle path.
+                    do {
+                        try service.register()
+                    } catch {
+                        guard service.status == .enabled else { throw error }
+                    }
                 }
                 guard service.status == .enabled else { throw BridgeFailure.registrationPending }
             default:
