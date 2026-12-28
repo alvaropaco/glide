@@ -3,7 +3,7 @@ import AppKit
 BridgeEntrypoint.runIfRequested()
 
 if CommandLine.arguments.contains("--version") {
-    print("SkynNeedle 0.1.0")
+    print("Ray 0.1.0")
     exit(0)
 }
 

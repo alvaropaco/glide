@@ -1,12 +1,10 @@
 #!/usr/bin/env swift
-// Draws the Glide app icon into an .iconset folder.
+// Draws the Ray app icon into an .iconset folder.
 //
 //   swift scripts/make_icon.swift <output.iconset>
 //   iconutil -c icns <output.iconset> -o AppIcon.icns
 //
-// A dark rounded square with a warm-orange pointer falling through three motion streaks.
-// Everything is drawn with CoreGraphics in a 1024-unit design space (y pointing down) and
-// rendered separately at each size, so small sizes stay crisp.
+// Draws the violet Ray monogram on a dark macOS icon tile.
 
 import CoreGraphics
 import Foundation
@@ -41,29 +39,29 @@ func gradient(_ colors: [CGColor], locations: [CGFloat]) -> CGGradient? {
 let tile = CGRect(x: 100, y: 100, width: 824, height: 824)
 let tileRadius: CGFloat = 185
 
-/// The classic pointer outline in pointer units (tip at the origin).
-let pointerOutline: [CGPoint] = [
-    CGPoint(x: 0, y: 0), CGPoint(x: 0, y: 16), CGPoint(x: 3.8, y: 12.4), CGPoint(x: 6.6, y: 18.6),
-    CGPoint(x: 8.9, y: 17.6), CGPoint(x: 6.1, y: 11.5), CGPoint(x: 11.4, y: 11.5),
-]
-let pointerScale: CGFloat = 23
-let pointerTip = CGPoint(x: 385, y: 395)
-
-func pointerPoint(_ p: CGPoint) -> CGPoint {
-    CGPoint(x: pointerTip.x + p.x * pointerScale, y: pointerTip.y + p.y * pointerScale)
-}
-
-func pointerPath() -> CGPath {
+func rayMark() -> CGPath {
     let path = CGMutablePath()
-    path.addLines(between: pointerOutline.map(pointerPoint))
+    path.move(to: CGPoint(x: 332, y: 315))
+    path.addLine(to: CGPoint(x: 590, y: 315))
+    path.addQuadCurve(to: CGPoint(x: 736, y: 449), control: CGPoint(x: 736, y: 315))
+    path.addQuadCurve(to: CGPoint(x: 627, y: 558), control: CGPoint(x: 736, y: 536))
+    path.addLine(to: CGPoint(x: 738, y: 690))
+    path.addLine(to: CGPoint(x: 605, y: 690))
+    path.addLine(to: CGPoint(x: 479, y: 544))
+    path.addQuadCurve(to: CGPoint(x: 554, y: 504), control: CGPoint(x: 500, y: 504))
+    path.addQuadCurve(to: CGPoint(x: 625, y: 456), control: CGPoint(x: 625, y: 504))
+    path.addQuadCurve(to: CGPoint(x: 574, y: 402), control: CGPoint(x: 625, y: 402))
+    path.addLine(to: CGPoint(x: 411, y: 402))
+    path.closeSubpath()
+
+    path.move(to: CGPoint(x: 357, y: 447))
+    path.addLine(to: CGPoint(x: 417, y: 447))
+    path.addLine(to: CGPoint(x: 475, y: 510))
+    path.addLine(to: CGPoint(x: 394, y: 687))
+    path.addLine(to: CGPoint(x: 272, y: 732))
     path.closeSubpath()
     return path
 }
-
-/// Motion streaks above the pointer's leading edge: (fraction along the edge, length).
-let streaks: [(position: CGFloat, length: CGFloat)] = [(0.12, 190), (0.52, 250), (0.9, 150)]
-let streakGap: CGFloat = 44
-let streakWidth: CGFloat = 30
 
 // MARK: - Drawing
 
@@ -89,12 +87,12 @@ func drawIcon(in context: CGContext, pixels: Int) {
     context.saveGState()
     context.addPath(tilePath)
     context.clip()
-    if let background = gradient([color(0x2C3039), color(0x121418)], locations: [0, 1]) {
+    if let background = gradient([color(0x171328), color(0x0B0F1A)], locations: [0, 1]) {
         context.drawLinearGradient(background, start: CGPoint(x: 512, y: tile.minY),
                                    end: CGPoint(x: 512, y: tile.maxY), options: [])
     }
-    // Faint warm glow behind the pointer.
-    if let glow = gradient([color(0xFF6B29, alpha: 0.22), color(0xFF6B29, alpha: 0)], locations: [0, 1]) {
+    // Faint violet glow behind the mark.
+    if let glow = gradient([color(0x7C3AED, alpha: 0.22), color(0x7C3AED, alpha: 0)], locations: [0, 1]) {
         let center = CGPoint(x: 505, y: 560)
         context.drawRadialGradient(glow, startCenter: center, startRadius: 0,
                                    endCenter: center, endRadius: 420, options: [])
@@ -110,49 +108,15 @@ func drawIcon(in context: CGContext, pixels: Int) {
     context.strokePath()
     context.restoreGState()
 
-    // Motion streaks, fading out upward.
-    let edgeStart = pointerPoint(pointerOutline[0])
-    let edgeEnd = pointerPoint(pointerOutline[6])
-    for streak in streaks {
-        let x = edgeStart.x + (edgeEnd.x - edgeStart.x) * streak.position
-        let bottom = edgeStart.y + (edgeEnd.y - edgeStart.y) * streak.position - streakGap
-        let top = bottom - streak.length
-        let capsule = CGPath(roundedRect: CGRect(x: x - streakWidth / 2, y: top, width: streakWidth, height: streak.length),
-                             cornerWidth: streakWidth / 2, cornerHeight: streakWidth / 2, transform: nil)
-        context.saveGState()
-        context.addPath(capsule)
-        context.clip()
-        if let fade = gradient([color(0xFF8A3D, alpha: 0.9), color(0xFF8A3D, alpha: 0)], locations: [0, 1]) {
-            context.drawLinearGradient(fade, start: CGPoint(x: x, y: bottom), end: CGPoint(x: x, y: top), options: [])
-        }
-        context.restoreGState()
-    }
-
-    // Pointer: warm glow, orange gradient fill, light outline.
-    let pointer = pointerPath()
+    let mark = rayMark()
     context.saveGState()
-    context.setShadow(offset: .zero, blur: 46 * scale, color: color(0xFF5A1F, alpha: 0.55))
-    context.addPath(pointer)
-    context.setFillColor(color(0xFF6B29))
-    context.fillPath()
-    context.restoreGState()
-
-    context.saveGState()
-    context.addPath(pointer)
+    context.addPath(mark)
     context.clip()
-    let bounds = pointer.boundingBoxOfPath
-    if let fill = gradient([color(0xFFA25A), color(0xFF6B29), color(0xF2481A)], locations: [0, 0.55, 1]) {
-        context.drawLinearGradient(fill, start: CGPoint(x: bounds.minX, y: bounds.minY),
-                                   end: CGPoint(x: bounds.maxX, y: bounds.maxY), options: [])
+    let bounds = mark.boundingBoxOfPath
+    if let fill = gradient([color(0xC084FC), color(0xA855F7), color(0x7C3AED)], locations: [0, 0.48, 1]) {
+        context.drawLinearGradient(fill, start: CGPoint(x: bounds.maxX, y: bounds.minY),
+                                   end: CGPoint(x: bounds.minX, y: bounds.maxY), options: [])
     }
-    context.restoreGState()
-
-    context.saveGState()
-    context.addPath(pointer)
-    context.setLineJoin(.round)
-    context.setStrokeColor(color(0xFFF4EC, alpha: 0.95))
-    context.setLineWidth(16)
-    context.strokePath()
     context.restoreGState()
 }
 
